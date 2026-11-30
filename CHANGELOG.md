@@ -23,7 +23,7 @@
 
 # r4.5
 ## Release Notes
-This release contains documents and artifacts of Commonalities version 0.10.0:
+This release contains documents and artifacts of Commonalities version 0.10.0-alpha.1:
 * Commonalities approved deliverables in **[documentation](https://github.com/camaraproject/Commonalities/tree/r4.5/documentation)** folder.
 * Commonalities approved artifacts in **[artifacts](https://github.com/camaraproject/Commonalities/tree/r4.5/artifacts)** folder.
 * Analysis of the changes in Commonalities 0.10.0, including impact per API, is available on the [project wiki](https://lf-camaraproject.atlassian.net/wiki/x/Z4DITg).
@@ -42,7 +42,7 @@ This release contains documents and artifacts of Commonalities version 0.10.0:
 * Clarified the scope of Basic and Enhanced test cases by @PedroDiez in https://github.com/camaraproject/Commonalities/pull/743
 * Updated the `GENERIC_409_INCOMPATIBLE_STATE` example to use a more generic error message by @rartych in https://github.com/camaraproject/Commonalities/pull/745
 * Updated the `accessTokenExpiresUtc` description and clarified access token expiration rules for explicit and implicit event subscriptions in the common schema and the Event Subscription and Notification Guide by @rartych in https://github.com/camaraproject/Commonalities/pull/752
-* Updated subscription API guidelines for creation scope requirements by @eric-murray in https://github.com/camaraproject/Commonalities/pull/755
+* Clarified subscription API guidelines for creation scope requirements by @eric-murray in https://github.com/camaraproject/Commonalities/pull/755
 
 ### Fixed
 * Fixed editorial issues in the Event Subscription and Notification Guide, including TLS and sink security references, the `subscription-ended` event type example, and CloudEvent identifier types in notification examples by @rartych in https://github.com/camaraproject/Commonalities/pull/725
