@@ -42,6 +42,7 @@ This release contains documents and artifacts of Commonalities version 0.10.0:
 * Clarified the scope of Basic and Enhanced test cases by @PedroDiez in https://github.com/camaraproject/Commonalities/pull/743
 * Updated the `GENERIC_409_INCOMPATIBLE_STATE` example to use a more generic error message by @rartych in https://github.com/camaraproject/Commonalities/pull/745
 * Updated the `accessTokenExpiresUtc` description and clarified access token expiration rules for explicit and implicit event subscriptions in the common schema and the Event Subscription and Notification Guide by @rartych in https://github.com/camaraproject/Commonalities/pull/752
+* Updated subscription API guidelines for creation scope requirements by @eric-murray in https://github.com/camaraproject/Commonalities/pull/755
 
 ### Fixed
 * Fixed editorial issues in the Event Subscription and Notification Guide, including TLS and sink security references, the `subscription-ended` event type example, and CloudEvent identifier types in notification examples by @rartych in https://github.com/camaraproject/Commonalities/pull/725
