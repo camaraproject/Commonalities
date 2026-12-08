@@ -323,7 +323,40 @@ components:
       format: double
       minimum: -180
       maximum: 180
-
+    
+    NamedArea:
+      description: |
+        A provider-defined named place (e.g. a venue, campus, or region),
+        identified primarily by `id`/`name` rather than by committing to
+        precise geometry. This is a generic concept, usable by any CAMARA
+        API that wants to let a consumer refer to a place by name, with no
+        product-specific eligibility or booking semantics of its own.
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          description: Stable identifier of this named area, as issued by the API provider that maintains it.
+          type: string
+          maxLength: 64
+        name:
+          description: Human-readable, provider-defined name (e.g. a venue name). Not guaranteed globally unique - disambiguate using `id`.
+          type: string
+          maxLength: 256
+        description:
+          type: string
+          maxLength: 4096
+        area:
+          description: |
+            Optional indicative geometry, for map-display purposes only.
+            Not a contractual boundary - the contractual scope of the named
+            area is its `id`/`name`, resolved by the API provider at
+            request time. A producer unwilling to commit to geometry simply
+            omits this field; the named area is still fully usable via
+            `id`/`name` alone.
+          $ref: "#/components/schemas/Area"
+    
     Imei:
       description: Schema for the International Mobile Equipment Identity (IMEI) of a physical mobile device
       type: string
