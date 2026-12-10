@@ -1470,11 +1470,11 @@ components:
         code: UNNECESSARY_IDENTIFIER
         message: The phone number is already identified by the access token.
     GENERIC_422_RESOURCE_LIMIT_VIOLATION:
-      description: A limit held by the target or referenced resource would be exceeded if the request were processed
+      description: A limit held by the target or referenced resource would be violated if the request were processed
       value:
         status: 422
         code: RESOURCE_LIMIT_VIOLATION
-        message: Fulfilling the request would exceed a limit held by the resource.
+        message: Fulfilling the request would violate a limit held by the resource.
 
     # ── 429 Too Many Requests ────────────────────────────────────────────────
     # Responses: TooManyRequests429
