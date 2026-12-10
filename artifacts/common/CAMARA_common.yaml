@@ -1432,7 +1432,7 @@ components:
     #   subscription creation: CreateSubscriptionDevice422 and
     #   CreateSubscriptionPhoneNumber422 (CAMARA_event_common.yaml)
     # Examples: GENERIC_422_SERVICE_NOT_APPLICABLE (subject-neutral) and the
-    #   identifier examples in device / phone number wording variants
+    #   identifier examples in device / phone number wording variants, GENERIC_422_RESOURCE_LIMIT_VIOLATION
     GENERIC_422_SERVICE_NOT_APPLICABLE:
       description: Service not applicable for the provided identifier
       value:
@@ -1469,6 +1469,12 @@ components:
         status: 422
         code: UNNECESSARY_IDENTIFIER
         message: The phone number is already identified by the access token.
+    GENERIC_422_RESOURCE_LIMIT_VIOLATION:
+      description: A limit held by the target or referenced resource would be violated if the request were processed
+      value:
+        status: 422
+        code: RESOURCE_LIMIT_VIOLATION
+        message: Fulfilling the request would violate a limit held by the resource.
 
     # ── 429 Too Many Requests ────────────────────────────────────────────────
     # Responses: TooManyRequests429
@@ -1480,11 +1486,11 @@ components:
         code: TOO_MANY_REQUESTS
         message: Rate limit reached.
     GENERIC_429_QUOTA_EXCEEDED:
-      description: Request is rejected due to exceeding a business quota limit
+      description: Request is rejected because the API Consumer has exhausted a quota agreed with the API Provider for its use of the API or service over a defined period
       value:
         status: 429
         code: QUOTA_EXCEEDED
-        message: Out of resource quota.
+        message: Consumer quota exceeded.
 
     # ── 5xx Server errors (not documented by default) ────────────────────────
     # Responses: none — define locally if a use case justifies documenting it
