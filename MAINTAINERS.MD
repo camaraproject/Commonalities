@@ -3,4 +3,4 @@
 | Deutsche Telekom | Rafal Artych | rartych |
 | T-Mobile PCS Holdings LLC | Shilpa Padgaonkar | shilpa-padgaonkar |
 | Vodafone | Eric Murray |  eric-murray |
-| Telefonica | Pedro Díez | PedroDiez |
+| Telefonica | Alberto Ramos | albertoramosmonagas |
