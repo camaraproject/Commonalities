@@ -49,10 +49,13 @@ components:
         (`first`, `prev`, `next`, `last`). All original query parameters
         are preserved in Link URLs.
         Example:
-          Link: <https://api.example.com/v1/resources?page=1&perPage=20>; rel="first",
-                <https://api.example.com/v1/resources?page=2&perPage=20>; rel="prev",
-                <https://api.example.com/v1/resources?page=4&perPage=20>; rel="next",
-                <https://api.example.com/v1/resources?page=5&perPage=20>; rel="last"
+
+        ```
+        Link: <https://api.example.com/v1/resources?page=1&perPage=20>; rel="first",
+              <https://api.example.com/v1/resources?page=2&perPage=20>; rel="prev",
+              <https://api.example.com/v1/resources?page=4&perPage=20>; rel="next",
+              <https://api.example.com/v1/resources?page=5&perPage=20>; rel="last"
+        ```
       required: false
       schema:
         type: string
@@ -139,7 +142,7 @@ components:
         message:
           type: string
           maxLength: 512
-          description: A human-readable description of what the event represents
+          description: A human-readable description of the error
     Device:
       description: |
         End-user equipment able to connect to a mobile network. Examples of devices include smartphones or IoT sensors/actuators.
@@ -828,7 +831,7 @@ components:
                       # - "{{SPECIFIC_CODE}}" - API-specific codes added if needed
           examples:
             GENERIC_403_PERMISSION_DENIED:
-              description: Permission denied. OAuth2 token access does not have the required scope or when the user fails operational security
+              description: Permission denied. The OAuth2 access token does not have the required scope, or the user fails operational security checks.
               value:
                 status: 403
                 code: PERMISSION_DENIED
@@ -1330,7 +1333,7 @@ components:
     #   APIs whose scope allows confirming an identity match define the code
     #   and its example locally.
     GENERIC_403_PERMISSION_DENIED:
-      description: Permission denied. OAuth2 token access does not have the required scope or when the user fails operational security
+      description: Permission denied. The OAuth2 access token does not have the required scope, or the user fails operational security checks.
       value:
         status: 403
         code: PERMISSION_DENIED
