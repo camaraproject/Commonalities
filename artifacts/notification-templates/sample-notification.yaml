@@ -78,4 +78,4 @@ components:
       bearerFormat: "{$request.body#/sinkCredential.credentialType}"
       description: |
         Bearer token for notification delivery. Token format is determined
-        by `sinkCredential.credentialType` in the subscription request.
+        by `sinkCredential.credentialType` in the request that provided the `sinkCredential`.
