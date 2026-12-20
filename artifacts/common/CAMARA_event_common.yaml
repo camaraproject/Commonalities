@@ -23,7 +23,7 @@ components:
       bearerFormat: "{$request.body#/sinkCredential.credentialType}"
       description: |
         Bearer token for notification delivery. Token format is determined
-        by `sinkCredential.credentialType` in the subscription request.
+        by `sinkCredential.credentialType` in the request that provided the `sinkCredential`.
 
   schemas:
 
@@ -64,12 +64,12 @@ components:
             The api-name segment makes each type globally unique across API groups.
         specversion:
           type: string
-          description: Version of the specification to which this event conforms (must be 1.0 if it conforms to cloudevents 1.0.2 version)
+          description: Version of the specification to which this event conforms (must be 1.0 if it conforms to version 1.0.2 of the CloudEvents specification)
           enum:
             - "1.0"
         datacontenttype:
           type: string
-          description: 'media-type that describes the event payload encoding, must be "application/json" for CAMARA APIs'
+          description: 'Media type that describes the event payload encoding, must be "application/json" for CAMARA APIs'
           enum:
             - application/json
         data:
@@ -254,7 +254,7 @@ components:
     # ─────────────────────────────────────────────────────────────────────────
 
     Sink:
-      description: The address to which events shall be delivered using the selected protocol.
+      description: The address to which events shall be delivered.
       type: string
       format: uri
       maxLength: 2048
@@ -357,7 +357,7 @@ components:
               pattern: ^https:\/\/.+$
               writeOnly: true
             jwksUri:
-              description: The URI used to request the public key to verify that the JWT assertion was signed by PRIVATE_KEY_JWT.
+              description: The URI of the JWK Set with the public key(s) used to verify the signature of the JWT assertion.
               type: string
               format: uri
               maxLength: 2048

@@ -451,7 +451,7 @@ An example of JSON error structure is as follows:
 {
    "status": 400,
    "code": "INVALID_ARGUMENT",
-   "message": "A human-readable description of what the event represents"
+   "message": "A human-readable description of the error"
 }
 ```
 
@@ -512,7 +512,7 @@ In the following, we elaborate on the existing errors. In particular, we identif
 | **`status`** |        **`code`**         | **`message` example**                                                        | **Scope/description**                                                                                                                                                        |
 |:----------------:|:-----------------------------:|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |       401        |       `UNAUTHENTICATED`       | Request not authenticated due to missing, invalid, or expired credentials. A new authentication is required. | The request cannot be authenticated and a new authentication is required                                                            |
-|       403        |   `PERMISSION_DENIED`   | Client does not have sufficient permissions to perform this action. | OAuth2 token access does not have the required scope or when the user fails operational security                                |
+|       403        |   `PERMISSION_DENIED`   | Client does not have sufficient permissions to perform this action. | The OAuth2 access token does not have the required scope, or the user fails operational security checks                         |
 |       403        | `INVALID_TOKEN_CONTEXT` | Request body is not consistent with access token.                    | Reflect some inconsistency between information in some field of the API and the related OAuth2 Token. This error SHOULD be used only when the scope of the API allows it to explicitly confirm whether or not the supplied identity matches that bound to the Three-Legged Access Token.                             |
 |       403        |      `{{SPECIFIC_CODE}}`      | `{{SPECIFIC_CODE_MESSAGE}}`                                                | Indicate a Business Logic condition that forbids a process not attached to a specific field in the context of the API (e.g QoD session cannot be created for a set of users) |
 |       404        |          `NOT_FOUND`          | The specified resource is not found.                                       | Resource is not found                                                                                                                               |
@@ -643,11 +643,11 @@ The following template MUST be used as part of the API documentation in the `inf
 ```md
 # Additional CAMARA error responses
 
-The list of error codes in this API specification is not exhaustive. Therefore the API specification MAY not document some non-mandatory error statuses as indicated in `CAMARA API Design Guide`.
+The list of error codes in this API specification is not exhaustive. Therefore the API specification might not document some non-mandatory error statuses as indicated in `CAMARA API Design Guide`.
 
 Please refer to the `CAMARA_common.yaml` of the Commonalities Release associated to this API version for a complete list of error responses. The applicable Commonalities Release can be identified from the `x-camara-commonalities` field, the changelog and the metadata of the released API version.
 
-As a specific rule, error `501 - NOT_IMPLEMENTED` can be only a possible error response if it is explicitly documented in the API.
+As a specific rule, error `501 - NOT_IMPLEMENTED` can only be a possible error response if it is explicitly documented in the API.
 
 ```
 
@@ -1309,7 +1309,7 @@ In general, all APIs MUST be secured to ensure who has access to what and for wh
 CAMARA uses OIDC and CIBA for authentication and consent collection and to determine whether the user has,
 e.g. opted out of some API access.
 
-The [Camara Security and Interoperability Profile](https://github.com/camaraproject/IdentityAndConsentManagement/blob/r4.2/documentation/CAMARA-Security-Interoperability.md#purpose) defines that a single purpose is encoded in the list of scope values. The purpose values are defined by W3C Data Privacy Vocabulary as indicated in the [Profile](https://github.com/camaraproject/IdentityAndConsentManagement/blob/r4.2/documentation/CAMARA-Security-Interoperability.md#purpose-as-a-scope).
+The [CAMARA Security and Interoperability Profile](https://github.com/camaraproject/IdentityAndConsentManagement/blob/r4.2/documentation/CAMARA-Security-Interoperability.md#purpose) defines that a single purpose is encoded in the list of scope values. The purpose values are defined by W3C Data Privacy Vocabulary as indicated in the [Profile](https://github.com/camaraproject/IdentityAndConsentManagement/blob/r4.2/documentation/CAMARA-Security-Interoperability.md#purpose-as-a-scope).
 
 ### 6.3. Expressing Security Requirements
 
