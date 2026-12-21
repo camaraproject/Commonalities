@@ -1184,23 +1184,19 @@ Special requirements related to HTTP headers.
 
 ##### x-correlator Header
 
-To enable standardized request observability and traceability across end-to-end processes, Service APIs MUST support the x-correlator header for tracking purposes. API consumers are encouraged to use the functionality. The table below captures these headers.
+To enable standardized request observability and traceability across end-to-end processes, Service API definitions MUST support the `x-correlator` header for tracking purposes. API Consumers are encouraged to use the functionality. The table below captures the requirements for the `x-correlator` header.
 
-| Name           | Description                                   | Schema          | Location         | Required by API Consumer | Required in OAS Definition | 	Example                              |
-|----------------|-----------------------------------------------|----------------------|------------------|--------------------------|----------------------------|----------------------------------------|
-| `x-correlator` | 	Service correlator to make E2E observability | `type: string`  `pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$`     | Request / Response | No                       | Yes                        | 	b4333c46-49c0-4f62-80d7-f0ef930f1c46 |
+| Name           | Description                                   | Schema                                                     | Location           | Required by API Consumer | Required in OAS Definition | 	Example Value                        |
+|----------------|-----------------------------------------------|------------------------------------------------------------|--------------------|--------------------------|----------------------------|---------------------------------------|
+| `x-correlator` | 	Service correlator to make E2E observability | `type: string`  `pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$` | Request / Response | No                       | Yes                        | 	b4333c46-49c0-4f62-80d7-f0ef930f1c46 |
 
-When the API Consumer includes a non-empty `x-correlator` header in the request, the API Provider MUST echo this value in the response. If the `x-correlator` header is not included in the request, it is OPTIONAL for the API Provider to include it in the response with any valid value. It is RECOMMENDED to use UUID format for values.
+When the API Consumer includes a valid non-empty `x-correlator` header in the request, the API Provider MUST echo this value in an `x-correlator` response header. If the `x-correlator` header is not included in the request, or if an empty (zero length) value has been provided, it is OPTIONAL for the API Provider to include an `x-correlator` response header with any valid value. It is RECOMMENDED to use UUID format for `x-correlator` values.
 
-In notification scenarios (i.e., POST request sent towards the listener indicated by `sink` address),
-the use of the `x-correlator` is supported for the same aim as well.
-When the API request includes the `x-correlator` header,
-it is RECOMMENDED for the listener to include it in the response with the same value as was used in the request.
-Otherwise, it is OPTIONAL to include the `x-correlator` header in the response with any valid value.
+When an API Consumer provides an invalid `x-correlator` value that is not compliant with the defined schema, a `400 - INVALID_ARGUMENT` error MUST be returned. In this case, it is OPTIONAL for the API Provider to include an `x-correlator` response header but, if provided, it MUST have a valid value. The invalid value included in the request MUST NOT be echoed in the response.
 
-When an API client provides an `x-correlator` value not matching the pattern, error `400 - INVALID_ARGUMENT` MUST be returned.
+In notification scenarios (i.e. POST request sent towards the listener indicated by the `sink` address), the use of an `x-correlator` header MUST be supported by API definitions for the same reasons. When the notification includes a valid `x-correlator` header, it is RECOMMENDED for the listener to include it in the response with the same value as was used in the request. Otherwise, it is OPTIONAL to include an `x-correlator` header in the response with any valid value.
 
-NOTE: HTTP headers are case-insensitive. The use of the naming `x-correlator` is a guideline to align the format across CAMARA APIs.
+NOTE: HTTP headers are case-insensitive. The use of the lowercase `x-correlator` is a guideline to align the format across CAMARA APIs.
 
 
 ##### Pagination Headers
