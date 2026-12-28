@@ -567,6 +567,11 @@ components:
 
     # ─────────────────────────────────────────────────────────────────────────
     # Concrete event schemas — API-specific (API project-owned)
+    # We recommend including subscriptionId in the data of each API-specific
+    # event so consumers can identify the associated subscription.
+    # Reference the shared schema under data.properties:
+    #   subscriptionId:
+    #     $ref: "../common/CAMARA_event_common.yaml#/components/schemas/SubscriptionId"
     # ─────────────────────────────────────────────────────────────────────────
 
     EventApiSpecific1:
